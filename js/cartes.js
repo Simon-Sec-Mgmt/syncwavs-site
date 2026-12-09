@@ -29,6 +29,8 @@ const STRIPE = {
 const SPOTIFY = {'FACE TATTS':'28Idlvayll9iU5OgeQl2nS','SPACE':'4GE4YbQyofrYADkZwgJuFu','NOTEBOOKS':'03sL68YSV4bvmIYzedruuI','INFINITY':'6ZNmeaOD06EHgmvFx2OfhR','BLACKLIGHTS':'1Tc1grKvtll4rCXhpvFsWW','BEAUTY & BEAST':'4KbR0sUEBSLYzmGxJTuBWe','KIT GRATUIT':'1WZLGzDFKF9aseOSQF4iMh','BURN':'67HNKLCyhTemUnD6XZA6VZ'};
 const FREE_DESC = '50 sons pigés dans les 7 kits payants : 808, kicks, snares, hi-hats, claps et plus. Un avant-goût de tout l’univers XEKYEL, offert. Inclus : le template FL Studio « SYNCWAVS STARTUP », 63 pistes de mixer nommées et prêtes à produire.';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// Lien de téléchargement du kit gratuit (Google Drive)
+const FREE_URL = 'https://drive.google.com/file/d/14xgaBebAAIfLmsXMi-Wj2f_VlOLQMkEw/view?usp=sharing';
 function prix(k) { const n = +k.total; if (k.id === 'KIT GRATUIT') return 'GRATUIT'; return n < 150 ? '15 $' : n <= 250 ? '25 $' : '35 $'; }
 
 /* ---------- fond abstrait des cartes ---------- */
@@ -113,10 +115,14 @@ function render() {
   document.getElementById('mr').innerHTML = Object.entries(k.stats).map(([t, n]) => `<div><span>${t}</span><b>${n}</b></div>`).join('');
   card.setAttribute('aria-label', 'Carte VIP du kit ' + k.id + ', ' + k.total + ' sons');
   const buy = document.getElementById('buy'), url = STRIPE[k.id] || '';
-  if (k.id === 'KIT GRATUIT') { buy.hidden = true; }
+  buy.hidden = false;
+  buy.style.setProperty('--kc', COL[k.id] || '#fff');
+  if (k.id === 'KIT GRATUIT') {
+    buy.href = FREE_URL; buy.target = '_blank'; buy.removeAttribute('aria-disabled');
+    buy.style.setProperty('--kc', '#e6f3fb');   // bouton clair : bien visible
+    buy.textContent = 'GRATUIT';
+  }
   else {
-    buy.hidden = false;
-    buy.style.setProperty('--kc', COL[k.id] || '#fff');
     if (/^https:\/\/buy\.stripe\.com\//.test(url)) {
       buy.href = url; buy.target = '_blank'; buy.removeAttribute('aria-disabled');
       buy.textContent = 'Acheter ' + k.id + ' · ' + prix(k);
