@@ -46,3 +46,6 @@ Toutes les pages sont reliées entre elles par des liens `data-sync` (transition
 ## Pages légales
 À compléter avant le lancement : `[TON NOM LÉGAL]` et `[ADRESSE POSTALE]` dans `conditions-de-vente/` et `confidentialite/` (surlignés en jaune). Le courriel support@syncwavs.com doit exister (Cloudflare Email Routing).
 
+
+## Mise à jour et cache
+Les fichiers `/js` et `/css` sont gardés 24 h par les navigateurs. Après chaque modification, change le numéro `?v=` dans les balises `<script>` / `<link>` des pages HTML (ex. `?v=20261209b` → `?v=20261215`) pour forcer le chargement de la nouvelle version.
