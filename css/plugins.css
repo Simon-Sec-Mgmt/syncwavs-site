@@ -1,0 +1,71 @@
+/* Page Plugins : plan d'architecte en noir et blanc, maquette par-dessus */
+:root{--bg:#000;--ink:#fff;--soft:rgba(255,255,255,.72);--muted:rgba(255,255,255,.45);--line:rgba(255,255,255,.28);--display:"Unbounded",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.6 var(--mono);display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+a{color:inherit}
+
+/* fond : plan de construction */
+.plan{position:fixed;inset:0;z-index:0;background:#000 url(/assets/plan-fond.svg) center / cover no-repeat;pointer-events:none}
+.plan::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.75) 100%)}
+
+.sx-nav{position:fixed;top:16px;right:20px;z-index:50;display:flex;gap:16px;font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.sx-nav a{color:var(--muted);text-decoration:none}
+.sx-nav a:hover,.sx-nav a[aria-current]{color:var(--ink)}
+
+.pg{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(28px,4vw,64px);align-items:center;padding:80px clamp(20px,6vw,96px) 40px;max-width:1360px;width:100%;margin:0 auto;min-height:0}
+
+.kicker{letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--soft);margin-bottom:10px}
+h1{font:800 clamp(38px,4.6vw,60px)/1 var(--display);letter-spacing:-.02em;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.wip{font:700 12px/1 var(--mono);color:#000;background:#fff;padding:6px 9px;letter-spacing:.1em}
+.lead{font-size:17px;margin-bottom:16px}
+
+.fiche{border-top:1px solid var(--line);margin-bottom:16px}
+.fiche div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.fiche dt{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:12px;padding-top:2px}
+.fiche dd{color:var(--ink)}
+
+.note{color:var(--soft);max-width:46ch;margin-bottom:16px;font-size:13px}
+.actions{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.back,.mail{text-decoration:none;padding-bottom:3px;border-bottom:1px solid var(--ink)}
+.back:hover,.mail:hover{opacity:.7}
+.mail{font-weight:700}
+
+/* feuille : maquette encadrée comme un plan */
+.sheet{position:relative;margin:0;padding:14px;border:1px solid var(--line);background:rgba(0,0,0,.78);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 40px 100px -30px rgba(0,0,0,.95)}
+.sheet img{display:block;width:100%;height:auto;border:1px solid rgba(255,255,255,.4)}
+.sheet figcaption{margin-top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.reg{position:absolute;width:22px;height:22px;pointer-events:none}
+.reg::before,.reg::after{content:"";position:absolute;background:var(--ink)}
+.reg::before{left:50%;top:0;bottom:0;width:1px;transform:translateX(-50%)}
+.reg::after{top:50%;left:0;right:0;height:1px;transform:translateY(-50%)}
+.reg.tl{top:-11px;left:-11px}.reg.tr{top:-11px;right:-11px}
+.reg.bl{bottom:-11px;left:-11px}.reg.br{bottom:-11px;right:-11px}
+
+.pg-foot{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(20px,6vw,96px);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);background:rgba(0,0,0,.6)}
+.pg-foot a{color:var(--muted);text-decoration:none}
+.pg-foot a:hover{color:var(--ink)}
+
+@media (max-width:860px){
+  body{height:auto;overflow:auto}
+  .pg{grid-template-columns:1fr;padding:88px 20px 48px;gap:32px}
+  .sx-nav{position:static;justify-content:center;padding:14px 12px 0;font-size:11px}
+  .plan{position:fixed}
+}
+@media (max-width:420px){
+  .pg{padding-left:16px;padding-right:16px}
+  .fiche div{grid-template-columns:86px 1fr}
+}
+
+/* pas de sélection de texte (sauf champs de saisie) */
+html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none}
+
+.legal-nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+@media (max-width:860px){.pg-foot{flex-direction:column;gap:8px}.legal-nav{justify-content:center}}
+.legal-nav a.mail{text-transform:none;letter-spacing:.04em}
+
+@media (min-width:861px){.pg-foot{position:relative}.pg-foot .legal-nav{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}}
+.pg-foot .legal-nav a{border:0;padding:0}
+.pg-foot > a.mail{text-transform:none;letter-spacing:.04em;border:0;padding:0}

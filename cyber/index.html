@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs &amp; cheat sheets · SYNCWAVS</title>
+<meta name="description" content="Documentations et cheat sheets cyber en français : recon, web, Linux. Usage légal uniquement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/cyber.css">
+</head>
+<body>
+<canvas id="cbg" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" data-sync href="/">SYNCWAVS<span> / docs</span></a>
+  <div class="right">
+    <nav aria-label="Sections">
+      <a data-sync href="/">accueil</a>
+      <a data-sync href="/sons">sons</a>
+      <a data-sync href="/cyber" aria-current="page">docs</a>
+      <a data-sync href="/plugins">plugins</a>
+    </nav>
+    <!-- Colle ici le lien de paiement Stripe du pack (https://buy.stripe.com/...) -->
+    <a class="buybtn" id="buy-pack" data-stripe="" rel="noopener">acheter le pack</a>
+  </div>
+</header>
+
+<main class="stage" id="stage" aria-label="Documentation, navigation spatiale">
+  <div class="world" id="world"></div>
+</main>
+
+<form class="term" id="form" autocomplete="off" aria-label="Terminal">
+  <div class="log" id="log" role="log" aria-live="polite"></div>
+  <div class="cmds" id="cmds" aria-label="Commandes disponibles"></div>
+  <div class="inrow">
+    <span class="ps" id="ps">GUEST@SYNCWAVS:~$</span>
+    <input id="in" name="cmd" spellcheck="false" autocapitalize="off" aria-label="Ligne de commande" placeholder="help">
+  </div>
+</form>
+
+<div class="zoomctl" role="group" aria-label="Zoom">
+  <button type="button" id="zm" aria-label="Zoom arrière">−</button>
+  <output id="zv">100%</output>
+  <button type="button" id="zp" aria-label="Zoom avant">+</button>
+  <button type="button" id="zh" aria-label="Recentrer" title="Recentrer">⌂</button>
+</div>
+<div class="hint">glisser pour naviguer · molette pour zoomer · esc</div>
+<nav class="legal" aria-label="Liens légaux"><span>usage légal seulement</span><a data-sync href="/conditions-de-vente">conditions</a><a data-sync href="/remboursement">remboursement</a><a data-sync href="/licence">licence</a><a data-sync href="/confidentialite">confidentialité</a><a class="mail" href="mailto:support@syncwavs.com">support@syncwavs.com</a></nav>
+
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-label="Document">
+  <div class="rcard">
+    <div class="rtop"><span id="rpath"></span><button type="button" id="rx">fermer · esc</button></div>
+    <div id="rbody"></div>
+  </div>
+</div>
+
+<script src="/js/cyber-bg.js" defer></script>
+<script src="/js/cyber.js" defer></script>
+<script src="/js/transition.js" defer></script>
+</body>
+</html>
