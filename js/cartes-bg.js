@@ -10,9 +10,16 @@ function spec(i, j, t) {
   return (low + mid + hi) * (.35 + .65 * wave) * Math.exp(-j * .045);
 }
 function proj(i, j, h) { const X = (i / (CO - 1) - .5) * 3400, Z = 340 + j * 120, Y = -h * 330, f = 560 / Z; return [800 + X * f, 560 + (300 + Y) * f, f]; }
+const MOB = matchMedia('(max-width: 860px), (pointer: coarse)');
 let Wc = 0, Hc = 0, D = 1;
-function size() { D = Math.min(1.5, devicePixelRatio || 1); Wc = innerWidth; Hc = innerHeight; cv.width = Wc * D; cv.height = Hc * D; }
-size(); addEventListener('resize', size);
+// Mobile : résolution 1x (≈ 2 à 4 fois moins de pixels) et on ignore les petits changements de hauteur
+// causés par la barre d'adresse au défilement (sinon le canvas est réalloué en continu).
+function size(force) {
+  const w = innerWidth, h = innerHeight;
+  if (force !== true && MOB.matches && w === Wc && Math.abs(h - Hc) < 160) return;
+  D = MOB.matches ? 1 : Math.min(1.5, devicePixelRatio || 1); Wc = w; Hc = h; cv.width = Wc * D; cv.height = Hc * D;
+}
+size(true); let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(size, 120); });
 function draw(t) {
   bx.setTransform(D, 0, 0, D, 0, 0); bx.globalCompositeOperation = 'source-over'; bx.fillStyle = '#000'; bx.fillRect(0, 0, Wc, Hc);
   const s = Math.max(Wc / 1600, Hc / 900); bx.setTransform(D * s, 0, 0, D * s, D * (Wc - 1600 * s) / 2, D * (Hc - 900 * s) / 2);
@@ -40,9 +47,9 @@ function draw(t) {
 }
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) draw(1.3);
 else {
-  // Fond animé : 60 i/s, ou 30 i/s sur machines modestes (le mouvement est lent, l'écart est imperceptible).
+  // Fond animé : 60 i/s, ou 30 i/s sur mobile et machines modestes (le mouvement est lent, l'écart est imperceptible).
   // Pause quand l'onglet est caché.
-  const modest = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  const modest = MOB.matches || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
   const step = modest ? 1000 / 30 : 0, t0 = performance.now(); let last = -Infinity;
   const go = n => {
     requestAnimationFrame(go);

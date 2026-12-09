@@ -22,6 +22,8 @@
   var FONT = '900 100px "Unbounded", "Arial Black", Impact, sans-serif';
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mob = window.matchMedia('(max-width: 820px), (pointer: coarse)').matches;
+  if (mob) { CFG.bars = 45; CFG.logoSrc = '/assets/logo-400.avif'; }   // moitié moins de barres, logo léger
 
   var cv = document.createElement('canvas');
   cv.id = 'sync-fx';
@@ -42,7 +44,7 @@
 
   /* ---------- Préparation ---------- */
   function setup() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    dpr = mob ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     W = window.innerWidth; H = window.innerHeight;
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);

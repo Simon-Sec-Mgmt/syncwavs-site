@@ -4,17 +4,19 @@
   if (!c) return;
   var ctx = c.getContext("2d");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var MOB = matchMedia("(max-width: 760px), (pointer: coarse)");
+  var W = 0, H = 0, dpr = 1, last = -1e9;
   var stars = [], neb = [], t = 0;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
   function build() {
+    dpr = MOB.matches ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth; H = window.innerHeight;
     c.style.width = W + "px"; c.style.height = H + "px";
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(Math.min(220, (W * H) / 9000));
+    var n = Math.round(Math.min(MOB.matches ? 110 : 220, (W * H) / 9000));
     stars = [];
     for (var i = 0; i < n; i++) {
       stars.push({
@@ -47,6 +49,12 @@
   }
 
   function frame(now) {
+    if (!reduce) {
+      requestAnimationFrame(frame);
+      // 30 i/s sur mobile, pause si onglet caché
+      if (document.hidden || (MOB.matches && now - last < 33)) return;
+      last = now;
+    }
     t = now || 0;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = "#04060b";
@@ -66,11 +74,12 @@
       ctx.fill();
     }
     ctx.globalAlpha = 1;
-    if (!reduce) requestAnimationFrame(frame);
   }
 
   var rt;
   window.addEventListener("resize", function () {
+    // Mobile : la barre d'adresse fait varier la hauteur au défilement ; on ne régénère pas tout pour ça
+    if (MOB.matches && window.innerWidth === W && Math.abs(window.innerHeight - H) < 160) return;
     clearTimeout(rt); rt = setTimeout(function () { build(); if (reduce) frame(0); }, 150);
   });
   window.addEventListener("load", function () { build(); if (reduce) frame(0); });

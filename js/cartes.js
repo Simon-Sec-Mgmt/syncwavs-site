@@ -161,13 +161,21 @@ stage.addEventListener('pointermove', e => {
 });
 stage.addEventListener('pointerup', () => { if (drag && moved < 6) target = Math.round(ry / 180) * 180 + 180; drag = null; });
 stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+// Dimensions mises en cache (lues au redimensionnement seulement) : lire clientWidth/offsetWidth
+// après avoir écrit des transforms forçait un recalcul de mise en page à chaque image.
+const dims = { sw: 0, sh: 0, cw: 0 };
+function measure() { dims.sw = stage.clientWidth; dims.sh = stage.clientHeight; dims.cw = card.offsetWidth; }
+addEventListener('resize', measure); window.ResizeObserver && new ResizeObserver(measure).observe(stage);
+let stageVisible = true;
+window.IntersectionObserver && new IntersectionObserver(es => { stageVisible = es[0].isIntersecting; }).observe(stage);
 function loop() {
   requestAnimationFrame(loop);
+  if (document.hidden || (!stageVisible && !drag && target === null)) return; // carrousel hors écran : rien à calculer
   if (target !== null && !drag) { ry += (target - ry) * .1; vy = 0; if (Math.abs(target - ry) < .4) target = null; }
   else if (!drag) { vy += ((reduce ? 0 : .18) - vy) * .03; ry += vy; rx += (6 - rx) * .04; }
   const Y = ry + tx * 12, X = rx - ty * 8;
   card.style.transform = `rotateX(${X}deg) rotateY(${Y}deg)`;
-  const sw = stage.clientWidth, sh = stage.clientHeight, n = minis.length, cw = card.offsetWidth;
+  const n = minis.length, sw = dims.sw, sh = dims.sh, cw = dims.cw;
   minis.forEach((m, j) => {
     let o = ((j - cur) % n + n) % n; if (o > n / 2) o -= n;
     m._o = m._o === undefined ? o : m._o + (o - m._o) * .12;
@@ -181,5 +189,5 @@ function loop() {
   const ang = ((Y % 360) + 360) % 360, band = 50 + Math.sin(ang * Math.PI / 180) * 70;
   specs.forEach(s => s.style.background = `linear-gradient(${105 + X}deg, rgba(255,255,255,0) ${band - 22}%, rgba(255,255,255,.55) ${band}%, rgba(255,255,255,0) ${band + 18}%)`);
 }
-render(); requestAnimationFrame(loop);
+render(); measure(); requestAnimationFrame(loop);
 }

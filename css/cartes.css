@@ -81,3 +81,13 @@ img{-webkit-user-drag:none}
 .legal-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:6px;font:600 11px Inter,sans-serif;letter-spacing:.04em}
 .legal-nav a{color:#6b7682;text-decoration:none}
 .legal-nav a:hover{color:var(--ink)}
+
+.hero-logo picture{display:contents}
+
+/* ---- Mobile : tout centré ---- */
+@media (max-width:860px){
+  .wrap section{text-align:center}
+  .lead{margin-left:auto;margin-right:auto}
+  .rows div{text-align:left}    /* les lignes nom / quantité gardent leurs deux colonnes */
+  .legal-nav{justify-content:center}
+}

@@ -69,3 +69,14 @@ img{-webkit-user-drag:none}
 @media (min-width:861px){.pg-foot{position:relative}.pg-foot .legal-nav{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}}
 .pg-foot .legal-nav a{border:0;padding:0}
 .pg-foot > a.mail{text-transform:none;letter-spacing:.04em;border:0;padding:0}
+
+.sheet picture{display:contents}
+
+/* ---- Mobile : tout centré ---- */
+@media (max-width:860px){
+  .info{text-align:center}
+  .info h1{justify-content:center}
+  .lead,.note{margin-left:auto;margin-right:auto}
+  .fiche div{text-align:left}   /* tableau libellé / valeur : deux colonnes lisibles */
+  .actions{display:flex;justify-content:center}
+}

@@ -174,3 +174,14 @@
   .buybtn[aria-disabled="true"] { background: transparent; color: var(--mute); border-color: var(--line); box-shadow: none; cursor: default; transform: none; }
   .buybtn[aria-disabled="true"]::after { content: none; }
   @media (max-width: 640px) { .top .right { gap: 12px; } .top nav { gap: 12px; } .buybtn { padding: 6px 12px; } }
+
+/* ---- Mobile : tout centré ---- */
+@media (max-width: 760px) {
+  .top { justify-content: center; text-align: center; }
+  .top .right { justify-content: center; flex-wrap: wrap; width: 100%; }
+  .top nav { justify-content: center; }
+  .lab { text-align: center; }
+  .grid { justify-content: center; }
+  .fiche { text-align: center; }
+  .cmds { justify-content: center; }
+}
