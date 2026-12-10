@@ -6,7 +6,6 @@ const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const KITS = [
   { id: 'FACE TATTS', no: '006', stats: {'808':60,'BASSES':30,'CLAPS':40,'HIHATS':70,'KICKS':50,'RIMS':40,'SNARES':70} },
   { id: 'SPACE', no: '003', stats: {'808':15,'HHTS':26,'SNRS':30,'KCKS':12} },
-  { id: 'BEAUTY & BEAST', title1: 'BEAUTY &', title2: 'BEAST', no: '002', stats: {'BASSES':31,'KCKS':23,'SNRS':73,'HHTS':55} },
   { id: 'BLACKLIGHTS', no: '004', stats: {'SNRS':72,'KCKS':35,'BASSES':31,'HHTS':27} },
   { id: 'BURN', no: '007', stats: {'808':37,'BASSES':23,'CLAPS':23,'HIHATS':23,'KICKS':23,'OPEN HATS':23,'RIMS':23,'SNARES':23} },
   { id: 'NOTEBOOKS', no: '001', stats: {'BASSES':115,'HHTS':74,'SNRS':129,'KCKS':35} },
@@ -14,23 +13,24 @@ const KITS = [
   // Loop kit : catégories classées de la plus grosse à la plus petite ; démos = vrais extraits du kit (pas de Spotify)
   { id: 'ULTRA', no: '008', loop: true, stats: {'GUITARES':21,'DRUM LOOPS':21,'MELODIES':16,'BASSES':8},
     demos: [['GUITARES','/sons/demos/ultra-guitar.mp3'],['DRUM LOOPS','/sons/demos/ultra-drmbnc.mp3'],['MELODIES','/sons/demos/ultra-melodies.mp3'],['BASSES','/sons/demos/ultra-bass.mp3']] },
+  { id: 'BEASTMODE', no: '009', stats: {'BASSES':31,'KCKS':23,'SNRS':73,'HHTS':55} },
   { id: 'KIT GRATUIT', no: '000', stats: {}, total: 50 }
 ];
 KITS.forEach(k => { if (k.total === undefined) k.total = Object.values(k.stats).reduce((a, b) => a + b, 0); });
-const COL = {'KIT GRATUIT':'#7a8699','NOTEBOOKS':'#d7263d','BEAUTY & BEAST':'#f2b134','SPACE':'#3a5bff','BLACKLIGHTS':'#7b2ff7','INFINITY':'#00a99d','FACE TATTS':'#2bd9ff','BURN':'#ff6a00','ULTRA':'#1fe35f'};
+const COL = {'KIT GRATUIT':'#7a8699','NOTEBOOKS':'#d7263d','SPACE':'#3a5bff','BLACKLIGHTS':'#7b2ff7','INFINITY':'#00a99d','FACE TATTS':'#2bd9ff','BURN':'#ff6a00','ULTRA':'#1fe35f','BEASTMODE':'#ffd400'};
 /* Liens de paiement Stripe (Payment Links « https://buy.stripe.com/... »).
    Colle l'URL de chaque kit ici ; laissé vide = bouton « achat sur demande » (courriel à support@syncwavs.com). */
 const STRIPE = {
-  'FACE TATTS':     '',
-  'SPACE':          '',
-  'BEAUTY & BEAST': '',
-  'BLACKLIGHTS':    '',
-  'BURN':           '',
-  'NOTEBOOKS':      '',
-  'INFINITY':       '',
-  'ULTRA':          ''
+  'FACE TATTS':  'https://buy.stripe.com/aFafZiddufW04lWgQEbsc04',
+  'SPACE':       'https://buy.stripe.com/cNiaEY0qI25adWw43Sbsc01',
+  'BLACKLIGHTS': 'https://buy.stripe.com/7sYbJ2c9q6lq8CcgQEbsc07',
+  'BURN':        'https://buy.stripe.com/aFacN62yQ39ef0A2ZObsc05',
+  'NOTEBOOKS':   'https://buy.stripe.com/00w4gA7Ta9xC6u40RGbsc02',
+  'INFINITY':    'https://buy.stripe.com/fZu28s0qI6lq19K43Sbsc03',
+  'ULTRA':       'https://buy.stripe.com/bJe4gA4GY6lq9GgcAobsc00',
+  'BEASTMODE':   'https://buy.stripe.com/3cIbJ27Ta7pu9Gg6c0bsc08'
 };
-const SPOTIFY = {'FACE TATTS':'28Idlvayll9iU5OgeQl2nS','SPACE':'4GE4YbQyofrYADkZwgJuFu','NOTEBOOKS':'03sL68YSV4bvmIYzedruuI','INFINITY':'6ZNmeaOD06EHgmvFx2OfhR','BLACKLIGHTS':'1Tc1grKvtll4rCXhpvFsWW','BEAUTY & BEAST':'4KbR0sUEBSLYzmGxJTuBWe','KIT GRATUIT':'1WZLGzDFKF9aseOSQF4iMh','BURN':'67HNKLCyhTemUnD6XZA6VZ'};
+const SPOTIFY = {'FACE TATTS':'28Idlvayll9iU5OgeQl2nS','SPACE':'4GE4YbQyofrYADkZwgJuFu','NOTEBOOKS':'03sL68YSV4bvmIYzedruuI','INFINITY':'6ZNmeaOD06EHgmvFx2OfhR','BLACKLIGHTS':'1Tc1grKvtll4rCXhpvFsWW','KIT GRATUIT':'1WZLGzDFKF9aseOSQF4iMh','BURN':'67HNKLCyhTemUnD6XZA6VZ','BEASTMODE':'4wTfnaC2xrJhm1FhplqBpf'};
 const FREE_DESC = '50 sons pigés dans les 7 drum kits : 808, kicks, snares, hi-hats, claps et plus. Un avant-goût de tout l’univers XEKYEL, offert. Inclus : le template FL Studio « SYNCWAVS STARTUP », 63 pistes de mixer nommées et prêtes à produire.';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // Lien de téléchargement du kit gratuit (Google Drive)
