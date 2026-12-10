@@ -17,12 +17,13 @@
   /* ---------- catalogue ---------- */
   fetch('/instrus/beats.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }).then(function(data){
     T = (Array.isArray(data) ? data : []).filter(function(b){ return b && b.titre && b.apercu; }).map(function(b, i){
-      return {id:'b' + i, n:String(b.titre), bpm:+b.bpm || 0, src:String(b.apercu)};
+      return {id:'b' + i, n:String(b.titre), bpm:+b.bpm || 0, ap:!!b.approx, src:String(b.apercu)};
     });
     if(T.length){ cur = T[0]; $('bigPlay').disabled = $('barPlay').disabled = false; }
     ui();
   });
 
+  function bpmTxt(t){ return t.bpm ? (t.ap ? '\u2248 ' : '') + t.bpm + ' BPM' : ''; }
   function list(){
     var L = T.filter(function(t){ return t.n.toLowerCase().indexOf(st.q.toLowerCase()) > -1; });
     if(st.sort === 'az') L.sort(function(a,b){ return a.n.localeCompare(b.n, 'fr'); });
@@ -35,7 +36,7 @@
       return '<div class="row' + (t === cur ? ' on' : '') + '" data-id="' + t.id + '">'
         + '<button class="pl" type="button" data-a="play" aria-label="' + (on ? 'Pause ' : 'Lecture ') + esc(t.n) + '">' + (on ? PAUSE : PLAY) + '</button>'
         + '<div class="ti">' + esc(t.n) + (on ? '<span class="eq"><s></s><s></s><s></s></span>' : '') + '</div>'
-        + '<span class="num">' + (t.bpm ? t.bpm + ' BPM' : '') + '</span>'
+        + '<span class="num">' + bpmTxt(t) + '</span>'
         + '<button class="buy" type="button" data-a="buy">20 $</button></div>';
     }).join('') : '<p class="empty">Aucun titre ne correspond.</p>';
   }
@@ -46,8 +47,8 @@
     $('barPlay').setAttribute('aria-label', playing ? 'Pause' : 'Lecture');
     if(cur){
       $('nowT').textContent = $('barT').textContent = cur.n;
-      $('nowM').textContent = cur.bpm ? cur.bpm + ' BPM' : 'Aperçu';
-      $('barM').textContent = 'Aperçu 45 s' + (cur.bpm ? ' · ' + cur.bpm + ' BPM' : '');
+      $('nowM').textContent = bpmTxt(cur) || 'Aperçu';
+      $('barM').textContent = 'Aperçu 45 s' + (cur.bpm ? ' · ' + bpmTxt(cur) : '');
     }
     var tag = $('vizTag'); if(tag) tag.textContent = playing ? 'en lecture' : 'en attente';
     list();
@@ -181,7 +182,7 @@
   /* ---------- achat ---------- */
   function openBuy(t){
     $('dlgT').textContent = t.n;
-    $('dlgS').textContent = (t.bpm ? t.bpm + ' BPM · ' : '') + 'Licence d’utilisation';
+    $('dlgS').textContent = (t.bpm ? bpmTxt(t) + ' · ' : '') + 'Licence d’utilisation';
     $('dlgGo').href = 'mailto:support@syncwavs.com?subject=' + encodeURIComponent('Achat instru : ' + t.n);
     $('dlg').classList.add('open'); $('dlgGo').focus();
   }
