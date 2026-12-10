@@ -4,10 +4,11 @@ Site statique, aucune compilation. Prêt pour **Cloudflare Pages**.
 
 ## Contenu
 ```
-index.html            page d'accueil (3 portes)
+index.html            page d'accueil (3 portes : kits, instrus, docs)
 sons/index.html       cartes VIP des kits (carrousel 3D)
+instrus/index.html    instrumentales Beat Volt (catalogue, aperçus, cascade 3D + imageur stéréo sur bureau)
 cyber/index.html      docs & cheat sheets (terminal hiérarchique)
-plugins/index.html    plugins VST (page work in progress)
+plugins/index.html    plugins VST (page work in progress, retirée de l'accueil)
 conditions-de-vente/, remboursement/, licence/, confidentialite/   pages légales (css/legal.css)
 404.html              page introuvable (servie automatiquement par Cloudflare Pages)
 css/                  style.css (accueil), cartes.css, cyber.css, plugins.css, 404.css
@@ -49,3 +50,17 @@ Toutes les pages sont reliées entre elles par des liens `data-sync` (transition
 
 ## Mise à jour et cache
 Les fichiers `/js` et `/css` sont gardés 24 h par les navigateurs. Après chaque modification, change le numéro `?v=` dans les balises `<script>` / `<link>` des pages HTML (ex. `?v=20261209b` → `?v=20261215`) pour forcer le chargement de la nouvelle version.
+
+## Instrus (Beat Volt)
+Le catalogue est lu dans `instrus/beats.json`. Pour ajouter un beat :
+1. Exporte un **aperçu MP3 de 45 s** (jamais le morceau complet ni le WAV) et mets-le dans `instrus/apercus/`, ex. `instrus/apercus/root-access.mp3`.
+2. Ajoute une ligne dans `instrus/beats.json` :
+```json
+[
+  {"titre": "Root Access", "bpm": 126, "apercu": "/instrus/apercus/root-access.mp3"}
+]
+```
+3. Pousse sur GitHub : Cloudflare Pages met le site à jour.
+
+Liste vide = la page affiche « Les premières instrus Beat Volt arrivent bientôt ». Le bouton 20 $ ouvre un courriel de commande à support@syncwavs.com (en attendant le paiement PayPal en ligne).
+Sur mobile (≤ 820 px), aucun visualiseur : la page lit seulement l'audio.

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrus Beat Volt · SYNCWAVS</title>
+<meta name="description" content="Instrumentales Beat Volt par XEKYEL : rock, hip-hop et électro. Écoute les aperçus, 20 $ le beat avec licence d'utilisation.">
+<link rel="canonical" href="https://syncwavs.com/instrus">
+<meta name="theme-color" content="#06080d">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/fonts.css?v=20261209c">
+<link rel="stylesheet" href="/css/instrus.css?v=20261209c">
+<script src="/js/instrus.js?v=20261209c" defer></script>
+<script src="/js/transition.js?v=20261209c" defer></script>
+</head>
+<body>
+
+<header class="hd">
+  <a class="logo" data-sync href="/">SYNCWAVS<span> / instrus</span></a>
+  <nav class="sx-nav" aria-label="Sections">
+    <a data-sync href="/">accueil</a>
+    <a data-sync href="/sons">sons</a>
+    <a data-sync href="/instrus" aria-current="page">instrus</a>
+    <a data-sync href="/cyber">docs</a>
+  </nav>
+</header>
+
+<section class="stage">
+  <div class="stg">
+    <div>
+      <p class="kicker">02 · Beat Volt</p>
+      <h1>Des instrus prêtes à porter ton texte.</h1>
+      <p class="lead">Rock, hip-hop et électro, produites à la main dans FL Studio. Écoute l'aperçu, prends ta licence, reçois tes fichiers.</p>
+      <div class="now">
+        <button class="big" id="bigPlay" type="button" aria-label="Lecture" disabled></button>
+        <div><h2 id="nowT">Beat Volt</h2><p id="nowM">Choisis une instru dans la liste</p></div>
+      </div>
+    </div>
+    <div class="fig" id="fig" aria-hidden="true">
+      <div class="pane"><span class="tag">Cascade 3D · <b id="vizTag">en attente</b></span><canvas id="wf"></canvas></div>
+      <div class="pane"><span class="tag">Image stéréo</span><canvas id="st"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section class="cat">
+  <div class="sec-h"><h2>Catalogue</h2><span class="count" id="count"></span></div>
+  <div class="ctl">
+    <input type="search" id="q" placeholder="Chercher un titre…" aria-label="Recherche par titre">
+    <select id="sort" aria-label="Trier"><option value="az">Titre A → Z</option><option value="bpmA">BPM croissant</option><option value="bpmD">BPM décroissant</option></select>
+  </div>
+  <div class="list" id="list"><p class="empty">Chargement…</p></div>
+</section>
+
+<section class="prot">
+  <h2>Ce que tu obtiens</h2>
+  <div class="pg">
+    <div><h3>Aperçus de 45 secondes</h3><p>Sur le site, tu écoutes un extrait compressé. Le morceau entier et les WAV ne sont jamais en ligne publiquement.</p></div>
+    <div><h3>Livraison après paiement</h3><p>Après le paiement, tu reçois par courriel un lien de téléchargement privé avec ta licence.</p></div>
+    <div><h3>Crédit obligatoire</h3><p>Licence d'utilisation non exclusive : le producteur doit être crédité « prod. XEKYEL » dans les métadonnées Spotify, Apple Music, YouTube et autres plateformes.</p></div>
+  </div>
+</section>
+
+<footer class="pg-foot">
+  <span>© 2026 SYNCWAVS</span>
+  <nav class="legal-nav" aria-label="Liens légaux"><a data-sync href="/conditions-de-vente">conditions</a><a data-sync href="/remboursement">remboursement</a><a data-sync href="/licence">licence</a><a data-sync href="/confidentialite">confidentialité</a></nav>
+  <a class="mail" href="mailto:support@syncwavs.com">support@syncwavs.com</a>
+</footer>
+
+<div class="bar">
+  <div class="bi">
+    <button class="pl" id="barPlay" type="button" aria-label="Lecture" disabled></button>
+    <div class="bt"><b id="barT">Choisis une instru</b><span id="barM">Aperçu 45 s</span></div>
+    <div class="prog"><span id="tCur">0:00</span><div class="track"><i id="fill"></i></div><span>0:45</span></div>
+    <input type="range" class="vol" id="vol" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+  </div>
+</div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="box">
+    <h2 id="dlgT"></h2>
+    <p class="dsub" id="dlgS"></p>
+    <div class="lic">
+      <div><b>Licence d'utilisation</b><p>Non exclusive · sortie permise sur toutes les plateformes · crédit « prod. XEKYEL » obligatoire dans les métadonnées (Spotify, Apple Music, YouTube, etc.).</p></div>
+      <em>20 $</em>
+    </div>
+    <p class="fine">Prix en dollars canadiens. Sans le crédit dans les métadonnées, la licence n'est pas valide. Écris-nous avec le titre du beat : on te répond avec le lien de paiement PayPal, puis tes fichiers. Adresse : support@syncwavs.com</p>
+    <div class="act"><button type="button" id="dlgX">Fermer</button><a class="go" id="dlgGo" href="mailto:support@syncwavs.com">Commander par courriel</a></div>
+  </div>
+</div>
+
+<audio id="au" preload="none"></audio>
+</body>
+</html>
