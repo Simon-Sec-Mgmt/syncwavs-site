@@ -16,7 +16,7 @@ const KITS = [
 KITS.forEach(k => { if (k.total === undefined) k.total = Object.values(k.stats).reduce((a, b) => a + b, 0); });
 const COL = {'KIT GRATUIT':'#7a8699','NOTEBOOKS':'#d7263d','BEAUTY & BEAST':'#f2b134','SPACE':'#3a5bff','BLACKLIGHTS':'#7b2ff7','INFINITY':'#00a99d','FACE TATTS':'#2bd9ff','BURN':'#ff6a00'};
 /* Liens de paiement Stripe (Payment Links « https://buy.stripe.com/... »).
-   Colle l'URL de chaque kit ici ; laissé vide = bouton « bientôt disponible ». */
+   Colle l'URL de chaque kit ici ; laissé vide = bouton « achat sur demande » (courriel à support@syncwavs.com). */
 const STRIPE = {
   'FACE TATTS':     '',
   'SPACE':          '',
@@ -127,8 +127,11 @@ function render() {
       buy.href = url; buy.target = '_blank'; buy.removeAttribute('aria-disabled');
       buy.textContent = 'Acheter ' + k.id + ' · ' + prix(k);
     } else {
-      buy.removeAttribute('href'); buy.removeAttribute('target'); buy.setAttribute('aria-disabled', 'true');
-      buy.textContent = 'Bientôt disponible';
+      // Pas encore de lien de paiement : commande par courriel
+      buy.href = 'mailto:support@syncwavs.com?subject=' + encodeURIComponent('Achat drum kit : ' + k.id)
+        + '&body=' + encodeURIComponent('Bonjour,\n\nJe souhaite acheter le drum kit ' + k.id + ' (' + k.total + ' sons, ' + prix(k) + ').\n\nMerci !');
+      buy.removeAttribute('target'); buy.removeAttribute('aria-disabled');
+      buy.textContent = 'ACHAT SUR DEMANDE · ' + prix(k);
     }
   }
   document.getElementById('sp').href = 'https://open.spotify.com/track/' + SPOTIFY[k.id];
