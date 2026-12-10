@@ -12,14 +12,14 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var au = $('au');
 
-  var T = [], st = {q:'', sort:'az'}, cur = null, playing = false;
+  var T = [], st = {q:'', sort:'az'}, cur = null, playing = false, shown = [];
 
   /* ---------- catalogue ---------- */
   fetch('/instrus/beats.json', {cache:'no-cache'}).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }).then(function(data){
     T = (Array.isArray(data) ? data : []).filter(function(b){ return b && b.titre && b.apercu; }).map(function(b, i){
       return {id:'b' + i, n:String(b.titre), bpm:+b.bpm || 0, ap:!!b.approx, src:String(b.apercu)};
     });
-    if(T.length){ cur = T[0]; $('bigPlay').disabled = $('barPlay').disabled = false; }
+    if(T.length){ cur = T[0]; ['bigPlay','barPlay','bigPrev','bigNext','barPrev','barNext'].forEach(function(id){ $(id).disabled = false; }); }
     ui();
   });
 
@@ -29,6 +29,7 @@
     if(st.sort === 'az') L.sort(function(a,b){ return a.n.localeCompare(b.n, 'fr'); });
     if(st.sort === 'bpmA') L.sort(function(a,b){ return a.bpm - b.bpm; });
     if(st.sort === 'bpmD') L.sort(function(a,b){ return b.bpm - a.bpm; });
+    shown = L;
     $('count').textContent = T.length ? L.length + (L.length > 1 ? ' instrus' : ' instru') : '';
     if(!T.length){ $('list').innerHTML = '<p class="empty">Les premières instrus Beat Volt arrivent bientôt.</p>'; return; }
     $('list').innerHTML = L.length ? L.map(function(t){
@@ -63,6 +64,15 @@
     if(b.dataset.a === 'buy') openBuy(t);
   });
   $('bigPlay').addEventListener('click', function(){ if(cur) toggle(cur); });
+  /* précédent / suivant : suit l'ordre affiché (recherche + tri), en boucle */
+  function step(dir){
+    var L = shown.length ? shown : T; if(!L.length) return;
+    var i = L.indexOf(cur), n = i < 0 ? 0 : (i + dir + L.length) % L.length;
+    if(au.currentTime > 3 && dir < 0 && i > -1 && playing){ au.currentTime = 0; return; } // comme un lecteur : revient au début
+    play(L[n]);
+  }
+  ['bigPrev','barPrev'].forEach(function(id){ $(id).addEventListener('click', function(){ step(-1); }); });
+  ['bigNext','barNext'].forEach(function(id){ $(id).addEventListener('click', function(){ step(1); }); });
   $('barPlay').addEventListener('click', function(){ if(cur) toggle(cur); });
 
   /* ---------- lecture ---------- */
