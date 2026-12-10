@@ -91,3 +91,21 @@ img{-webkit-user-drag:none}
   .rows div{text-align:left}    /* les lignes nom / quantité gardent leurs deux colonnes */
   .legal-nav{justify-content:center}
 }
+
+/* démos du loop kit (remplace le lecteur Spotify pour ce kit) */
+.sp-player.lp-on{height:auto;background:rgba(10,14,20,.78);border:1px solid var(--line)}
+.lp{padding:10px 12px 12px}
+.lp-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;font:700 11px "Space Mono",monospace;letter-spacing:.12em;color:var(--soft)}
+.lp-h b{color:var(--kc,#fff)}
+.lp-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lp-t{min-height:44px;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:700 12px "Space Mono",monospace;cursor:pointer;text-align:left}
+.lp-t svg{width:12px;height:12px;flex:none;color:var(--kc,#fff)}
+.lp-t span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-t em{font-style:normal;color:var(--soft);font-weight:400}
+.lp-t:hover{border-color:var(--kc,#fff)}
+.lp-t.on{background:var(--kc,#fff);color:#04040a;border-color:var(--kc,#fff)}
+.lp-t.on svg,.lp-t.on em{color:#04040a}
+.lp-bar{height:3px;margin-top:10px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.lp-bar i{display:block;height:100%;width:0;background:var(--kc,#fff)}
+.sp-link[hidden]{display:none}
+@media (max-width:860px){.lp-l{grid-template-columns:repeat(2,minmax(0,1fr))}}

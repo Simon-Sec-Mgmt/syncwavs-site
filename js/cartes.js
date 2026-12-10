@@ -11,10 +11,13 @@ const KITS = [
   { id: 'BURN', no: '007', stats: {'808':37,'BASSES':23,'CLAPS':23,'HIHATS':23,'KICKS':23,'OPEN HATS':23,'RIMS':23,'SNARES':23} },
   { id: 'NOTEBOOKS', no: '001', stats: {'BASSES':115,'HHTS':74,'SNRS':129,'KCKS':35} },
   { id: 'INFINITY', no: '005', stats: {'BASSES':24,'HHTS':56,'KCKS':37,'PRCS':120,'SFX':33,'SNRS':54} },
+  // Loop kit : catégories classées de la plus grosse à la plus petite ; démos = vrais extraits du kit (pas de Spotify)
+  { id: 'ULTRA', no: '008', loop: true, stats: {'GUITARES':21,'DRUM LOOPS':21,'MELODIES':16,'BASSES':8},
+    demos: [['GUITARES','/sons/demos/ultra-guitar.mp3'],['DRUM LOOPS','/sons/demos/ultra-drmbnc.mp3'],['MELODIES','/sons/demos/ultra-melodies.mp3'],['BASSES','/sons/demos/ultra-bass.mp3']] },
   { id: 'KIT GRATUIT', no: '000', stats: {}, total: 50 }
 ];
 KITS.forEach(k => { if (k.total === undefined) k.total = Object.values(k.stats).reduce((a, b) => a + b, 0); });
-const COL = {'KIT GRATUIT':'#7a8699','NOTEBOOKS':'#d7263d','BEAUTY & BEAST':'#f2b134','SPACE':'#3a5bff','BLACKLIGHTS':'#7b2ff7','INFINITY':'#00a99d','FACE TATTS':'#2bd9ff','BURN':'#ff6a00'};
+const COL = {'KIT GRATUIT':'#7a8699','NOTEBOOKS':'#d7263d','BEAUTY & BEAST':'#f2b134','SPACE':'#3a5bff','BLACKLIGHTS':'#7b2ff7','INFINITY':'#00a99d','FACE TATTS':'#2bd9ff','BURN':'#ff6a00','ULTRA':'#1fe35f'};
 /* Liens de paiement Stripe (Payment Links « https://buy.stripe.com/... »).
    Colle l'URL de chaque kit ici ; laissé vide = bouton « achat sur demande » (courriel à support@syncwavs.com). */
 const STRIPE = {
@@ -24,10 +27,11 @@ const STRIPE = {
   'BLACKLIGHTS':    '',
   'BURN':           '',
   'NOTEBOOKS':      '',
-  'INFINITY':       ''
+  'INFINITY':       '',
+  'ULTRA':          ''
 };
 const SPOTIFY = {'FACE TATTS':'28Idlvayll9iU5OgeQl2nS','SPACE':'4GE4YbQyofrYADkZwgJuFu','NOTEBOOKS':'03sL68YSV4bvmIYzedruuI','INFINITY':'6ZNmeaOD06EHgmvFx2OfhR','BLACKLIGHTS':'1Tc1grKvtll4rCXhpvFsWW','BEAUTY & BEAST':'4KbR0sUEBSLYzmGxJTuBWe','KIT GRATUIT':'1WZLGzDFKF9aseOSQF4iMh','BURN':'67HNKLCyhTemUnD6XZA6VZ'};
-const FREE_DESC = '50 sons pigés dans les 7 kits payants : 808, kicks, snares, hi-hats, claps et plus. Un avant-goût de tout l’univers XEKYEL, offert. Inclus : le template FL Studio « SYNCWAVS STARTUP », 63 pistes de mixer nommées et prêtes à produire.';
+const FREE_DESC = '50 sons pigés dans les 7 drum kits : 808, kicks, snares, hi-hats, claps et plus. Un avant-goût de tout l’univers XEKYEL, offert. Inclus : le template FL Studio « SYNCWAVS STARTUP », 63 pistes de mixer nommées et prêtes à produire.';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // Lien de téléchargement du kit gratuit (Google Drive)
 const FREE_URL = 'https://drive.google.com/file/d/14xgaBebAAIfLmsXMi-Wj2f_VlOLQMkEw/view?usp=sharing';
@@ -70,7 +74,7 @@ function face(k, side, pre) {
     <text x="200" y="382" text-anchor="middle" ${B} font-size="22" letter-spacing="6" fill="${ink}">XEKYEL</text>
     <text x="200" y="408" text-anchor="middle" ${M} font-size="14" letter-spacing="2" fill="${ink}">SYNCWAVS TOUR 2026</text>
     <text x="30" y="508" ${U} font-size="${guest ? 34 : 46}" fill="${ink}">${prix(k)}</text>
-    <text x="30" y="542" ${M} font-size="16" fill="${ink}">${k.total} SONS · WAV</text>${guest ? `<text x="30" y="566" ${M} font-size="14" fill="${ink}">+ TEMPLATE FL STUDIO</text>` : ''}
+    <text x="30" y="542" ${M} font-size="16" fill="${ink}">${k.total} ${k.loop ? 'LOOPS' : 'SONS'} · WAV</text>${guest ? `<text x="30" y="566" ${M} font-size="14" fill="${ink}">+ TEMPLATE FL STUDIO</text>` : ''}
     <g transform="translate(322 500)"><circle r="48" fill="url(#${id}ed)"/><circle r="48" fill="none" stroke="#fff" stroke-opacity=".7"/><text y="-6" text-anchor="middle" ${M} font-size="12" fill="#111">PASS</text><text y="16" text-anchor="middle" ${B} font-size="18" fill="#111">N°${k.no}</text></g>
     ${foot}`;
   } else {
@@ -79,8 +83,8 @@ function face(k, side, pre) {
     <rect y="56" width="${W}" height="72" fill="${ink}"/><text x="200" y="106" text-anchor="middle" ${B} font-size="38" letter-spacing="3" fill="${bg}">SETLIST</text>
     <text x="30" y="176" ${U} font-size="${fitFs(k.id, 28, 340)}" fill="${ink}">${esc(k.id)}</text>
     ${rows.map(([t, n], i) => `<text x="30" y="${224 + i * step}" ${M} font-size="18" fill="${ink}">${String(i + 1).padStart(2, '0')}  ${t}</text><text x="370" y="${224 + i * step}" text-anchor="end" ${M} font-size="18" fill="${ink}">${n}</text><line x1="30" x2="370" y1="${236 + i * step}" y2="${236 + i * step}" stroke="${ink}" stroke-opacity=".25"/>`).join('')}
-    ${rows.length ? '' : `<text x="30" y="230" ${M} font-size="17" fill="${ink}">50 sons pigés dans</text><text x="30" y="256" ${M} font-size="17" fill="${ink}">les 7 kits payants.</text><text x="30" y="310" ${B} font-size="20" fill="${ink}">+ BONUS</text><text x="30" y="342" ${M} font-size="17" fill="${ink}">Template FL Studio</text><text x="30" y="368" ${M} font-size="17" fill="${ink}">« SYNCWAVS STARTUP » :</text><text x="30" y="394" ${M} font-size="17" fill="${ink}">63 pistes de mixer nommées.</text>`}
-    <text x="30" y="562" ${M} font-size="16" fill="${ink}">TOTAL</text><text x="370" y="564" text-anchor="end" ${U} font-size="24" fill="${ink}">${k.total} SONS</text>
+    ${rows.length ? '' : `<text x="30" y="230" ${M} font-size="17" fill="${ink}">50 sons pigés dans</text><text x="30" y="256" ${M} font-size="17" fill="${ink}">les 7 drum kits.</text><text x="30" y="310" ${B} font-size="20" fill="${ink}">+ BONUS</text><text x="30" y="342" ${M} font-size="17" fill="${ink}">Template FL Studio</text><text x="30" y="368" ${M} font-size="17" fill="${ink}">« SYNCWAVS STARTUP » :</text><text x="30" y="394" ${M} font-size="17" fill="${ink}">63 pistes de mixer nommées.</text>`}
+    <text x="30" y="562" ${M} font-size="16" fill="${ink}">TOTAL</text><text x="370" y="564" text-anchor="end" ${U} font-size="24" fill="${ink}">${k.total} ${k.loop ? 'LOOPS' : 'SONS'}</text>
     ${foot}`;
   }
   return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><clipPath id="${id}c"><rect width="${W}" height="${H}" rx="10"/></clipPath></defs><g clip-path="url(#${id}c)">${body}</g></svg><div class="spec"></div>`;
@@ -111,9 +115,9 @@ function render() {
   }
   specs = [...card.querySelectorAll('.spec')];
   document.getElementById('mn').textContent = k.id;
-  document.getElementById('md').textContent = k.id === 'KIT GRATUIT' ? FREE_DESC : prix(k);
+  document.getElementById('md').textContent = k.id === 'KIT GRATUIT' ? FREE_DESC : k.loop ? prix(k) + ' · ' + k.total + ' loops WAV · écoute les démos sous la carte' : prix(k);
   document.getElementById('mr').innerHTML = Object.entries(k.stats).map(([t, n]) => `<div><span>${t}</span><b>${n}</b></div>`).join('');
-  card.setAttribute('aria-label', 'Carte VIP du kit ' + k.id + ', ' + k.total + ' sons');
+  card.setAttribute('aria-label', 'Carte VIP du kit ' + k.id + ', ' + k.total + (k.loop ? ' loops' : ' sons'));
   const buy = document.getElementById('buy'), url = STRIPE[k.id] || '';
   buy.hidden = false;
   buy.style.setProperty('--kc', COL[k.id] || '#fff');
@@ -128,21 +132,54 @@ function render() {
       buy.textContent = 'Acheter ' + k.id + ' · ' + prix(k);
     } else {
       // Pas encore de lien de paiement : commande par courriel
-      buy.href = 'mailto:support@syncwavs.com?subject=' + encodeURIComponent('Achat drum kit : ' + k.id)
-        + '&body=' + encodeURIComponent('Bonjour,\n\nJe souhaite acheter le drum kit ' + k.id + ' (' + k.total + ' sons, ' + prix(k) + ').\n\nMerci !');
+      buy.href = 'mailto:support@syncwavs.com?subject=' + encodeURIComponent((k.loop ? 'Achat loop kit : ' : 'Achat drum kit : ') + k.id)
+        + '&body=' + encodeURIComponent('Bonjour,\n\nJe souhaite acheter le ' + (k.loop ? 'loop kit ' : 'drum kit ') + k.id + ' (' + k.total + (k.loop ? ' loops, ' : ' sons, ') + prix(k) + ').\n\nMerci !');
       buy.removeAttribute('target'); buy.removeAttribute('aria-disabled');
       buy.textContent = 'ACHAT SUR DEMANDE · ' + prix(k);
     }
   }
-  document.getElementById('sp').href = 'https://open.spotify.com/track/' + SPOTIFY[k.id];
-  setPlayer(SPOTIFY[k.id], k.id);
+  const sp = document.getElementById('sp');
+  if (k.loop) { sp.hidden = true; setDemos(k); }
+  else { sp.hidden = false; sp.href = 'https://open.spotify.com/track/' + SPOTIFY[k.id]; setPlayer(SPOTIFY[k.id], k.id); }
 }
+
+/* ---------- démos du loop kit (vrais extraits, lecteur maison) ---------- */
+const demoAu = new Audio(); demoAu.preload = 'none';
+let demoKit = null, demoI = -1;
+const PLAY_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>';
+const PAUSE_I = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>';
+function stopDemo() { demoAu.pause(); demoI = -1; demoKit = null; }
+function setDemos(k) {
+  if (demoKit === k) return;
+  clearTimeout(playerTimer); playerId = null; stopDemo(); demoKit = k;
+  const box = document.getElementById('spp');
+  box.classList.add('lp-on'); box.style.setProperty('--kc', COL[k.id] || '#fff');
+  box.innerHTML = `<div class="lp" role="group" aria-label="Démos du ${esc(k.id)}"><div class="lp-h"><b>DÉMOS</b><span>extraits réels du kit</span></div><div class="lp-l">${k.demos.map(([t], i) => `<button type="button" class="lp-t" data-i="${i}" aria-pressed="false" aria-label="Écouter la démo ${esc(t)}">${PLAY_I}<span>${esc(t)}</span></button>`).join('')}</div><div class="lp-bar"><i id="lpf"></i></div></div>`;
+  box.querySelectorAll('.lp-t').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i;
+    if (i === demoI && !demoAu.paused) { demoAu.pause(); return; }
+    if (i !== demoI) { demoI = i; demoAu.src = k.demos[i][1]; }
+    demoAu.play().catch(() => {}); lpUi();
+  }));
+  lpUi();
+}
+function lpUi() {
+  document.querySelectorAll('#spp .lp-t').forEach(b => {
+    const on = +b.dataset.i === demoI && !demoAu.paused;
+    b.classList.toggle('on', +b.dataset.i === demoI); b.setAttribute('aria-pressed', on);
+    b.firstElementChild.outerHTML = on ? PAUSE_I : PLAY_I;
+  });
+}
+['play', 'pause', 'ended'].forEach(ev => demoAu.addEventListener(ev, lpUi));
+demoAu.addEventListener('timeupdate', () => { const f = document.getElementById('lpf'); if (f) f.style.width = (demoAu.duration ? demoAu.currentTime / demoAu.duration * 100 : 0) + '%'; });
 
 /* ---------- lecteur Spotify intégré ---------- */
 let playerId = null, playerTimer = 0;
 function setPlayer(tid, name) {
+  stopDemo();
   if (!tid || tid === playerId) return;
   playerId = tid;
+  document.getElementById('spp').classList.remove('lp-on');
   clearTimeout(playerTimer);
   // petit délai : évite de charger un lecteur à chaque clic quand on fait défiler vite
   playerTimer = setTimeout(() => {
