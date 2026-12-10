@@ -1,72 +1,86 @@
 [
   {
     "titre": "BLACKLIGHTS",
-    "bpm": 108,
-    "apercu": "/instrus/apercus/blacklights.mp3"
+    "bpm": 105,
+    "apercu": "/instrus/apercus/blacklights.mp3",
+    "approx": true
   },
   {
     "titre": "BROSKY",
-    "bpm": 117,
-    "apercu": "/instrus/apercus/brosky.mp3"
+    "bpm": 120,
+    "apercu": "/instrus/apercus/brosky.mp3",
+    "approx": true
   },
   {
     "titre": "BURN",
-    "bpm": 117,
-    "apercu": "/instrus/apercus/burn.mp3"
+    "bpm": 120,
+    "apercu": "/instrus/apercus/burn.mp3",
+    "approx": true
   },
   {
     "titre": "CHAOS",
-    "bpm": 129,
-    "apercu": "/instrus/apercus/chaos.mp3"
+    "bpm": 130,
+    "apercu": "/instrus/apercus/chaos.mp3",
+    "approx": true
   },
   {
     "titre": "COLD",
-    "bpm": 172,
-    "apercu": "/instrus/apercus/cold.mp3"
+    "bpm": 170,
+    "apercu": "/instrus/apercus/cold.mp3",
+    "approx": true
   },
   {
     "titre": "CRY LATER II",
-    "bpm": 117,
-    "apercu": "/instrus/apercus/cry-later-ii.mp3"
+    "bpm": 120,
+    "apercu": "/instrus/apercus/cry-later-ii.mp3",
+    "approx": true
   },
   {
     "titre": "EARCANDY",
-    "bpm": 99,
-    "apercu": "/instrus/apercus/earcandy.mp3"
+    "bpm": 100,
+    "apercu": "/instrus/apercus/earcandy.mp3",
+    "approx": true
   },
   {
     "titre": "EMO",
-    "bpm": 108,
-    "apercu": "/instrus/apercus/emo.mp3"
+    "bpm": 110,
+    "apercu": "/instrus/apercus/emo.mp3",
+    "approx": true
   },
   {
     "titre": "FACE TATTS",
-    "bpm": 86,
-    "apercu": "/instrus/apercus/face-tatts.mp3"
+    "bpm": 87,
+    "apercu": "/instrus/apercus/face-tatts.mp3",
+    "approx": true
   },
   {
     "titre": "IMMERSIF",
-    "bpm": 129,
-    "apercu": "/instrus/apercus/immersif.mp3"
+    "bpm": 130,
+    "apercu": "/instrus/apercus/immersif.mp3",
+    "approx": true
   },
   {
     "titre": "PROPANE",
-    "bpm": 129,
-    "apercu": "/instrus/apercus/propane.mp3"
+    "bpm": 130,
+    "apercu": "/instrus/apercus/propane.mp3",
+    "approx": true
   },
   {
     "titre": "RESET",
-    "bpm": 99,
-    "apercu": "/instrus/apercus/reset.mp3"
+    "bpm": 100,
+    "apercu": "/instrus/apercus/reset.mp3",
+    "approx": true
   },
   {
     "titre": "SPACE",
-    "bpm": 129,
-    "apercu": "/instrus/apercus/space.mp3"
+    "bpm": 130,
+    "apercu": "/instrus/apercus/space.mp3",
+    "approx": true
   },
   {
     "titre": "ULTRA",
-    "bpm": 117,
-    "apercu": "/instrus/apercus/ultra.mp3"
+    "bpm": 120,
+    "apercu": "/instrus/apercus/ultra.mp3",
+    "approx": true
   }
 ]
