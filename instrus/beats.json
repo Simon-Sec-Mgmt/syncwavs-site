@@ -1,1 +1,72 @@
-[]
+[
+  {
+    "titre": "BLACKLIGHTS",
+    "bpm": 108,
+    "apercu": "/instrus/apercus/blacklights.mp3"
+  },
+  {
+    "titre": "BROSKY",
+    "bpm": 117,
+    "apercu": "/instrus/apercus/brosky.mp3"
+  },
+  {
+    "titre": "BURN",
+    "bpm": 117,
+    "apercu": "/instrus/apercus/burn.mp3"
+  },
+  {
+    "titre": "CHAOS",
+    "bpm": 129,
+    "apercu": "/instrus/apercus/chaos.mp3"
+  },
+  {
+    "titre": "COLD",
+    "bpm": 172,
+    "apercu": "/instrus/apercus/cold.mp3"
+  },
+  {
+    "titre": "CRY LATER II",
+    "bpm": 117,
+    "apercu": "/instrus/apercus/cry-later-ii.mp3"
+  },
+  {
+    "titre": "EARCANDY",
+    "bpm": 99,
+    "apercu": "/instrus/apercus/earcandy.mp3"
+  },
+  {
+    "titre": "EMO",
+    "bpm": 108,
+    "apercu": "/instrus/apercus/emo.mp3"
+  },
+  {
+    "titre": "FACE TATTS",
+    "bpm": 86,
+    "apercu": "/instrus/apercus/face-tatts.mp3"
+  },
+  {
+    "titre": "IMMERSIF",
+    "bpm": 129,
+    "apercu": "/instrus/apercus/immersif.mp3"
+  },
+  {
+    "titre": "PROPANE",
+    "bpm": 129,
+    "apercu": "/instrus/apercus/propane.mp3"
+  },
+  {
+    "titre": "RESET",
+    "bpm": 99,
+    "apercu": "/instrus/apercus/reset.mp3"
+  },
+  {
+    "titre": "SPACE",
+    "bpm": 129,
+    "apercu": "/instrus/apercus/space.mp3"
+  },
+  {
+    "titre": "ULTRA",
+    "bpm": 117,
+    "apercu": "/instrus/apercus/ultra.mp3"
+  }
+]
